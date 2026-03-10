@@ -1,0 +1,26 @@
+stages:
+  preprocess:
+    cmd: python preprocess.py
+    deps:
+    - data/heart.csv
+    - preprocess.py
+    outs:
+    - test.csv
+    - train.csv
+  train:
+    cmd: python train.py rf
+    deps:
+    - train.csv
+    - train.py
+    outs:
+    - model.pkl
+  validate:
+    cmd: python validate.py
+    deps:
+    - model.pkl
+    - test.csv
+    - validate.py
+    outs:
+    - confusion_matrix.png
+    metrics:
+    - metrics.json
