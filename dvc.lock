@@ -1,0 +1,62 @@
+schema: '2.0'
+stages:
+  preprocess:
+    cmd: python preprocess.py
+    deps:
+    - path: data/heart.csv
+      hash: md5
+      md5: 5afc23b9622f8f9ffa60824f4e97d0d5
+      size: 121385
+    - path: preprocess.py
+      hash: md5
+      md5: 181065c8d1846259b759a84034e9ef02
+      size: 311
+    outs:
+    - path: test.csv
+      hash: md5
+      md5: ac4a4f354095b5460a14885092b38a87
+      size: 24647
+    - path: train.csv
+      hash: md5
+      md5: 917798806c663e0530df6c3c0935d1ba
+      size: 97230
+  train:
+    cmd: python train.py rf
+    deps:
+    - path: train.csv
+      hash: md5
+      md5: 917798806c663e0530df6c3c0935d1ba
+      size: 97230
+    - path: train.py
+      hash: md5
+      md5: 645cdc90ff0bdb2100a01d226b050c42
+      size: 491
+    outs:
+    - path: model.pkl
+      hash: md5
+      md5: 383d6b3a84db41f20ddf8632bf5caa82
+      size: 331771
+  validate:
+    cmd: python validate.py
+    deps:
+    - path: model.pkl
+      hash: md5
+      md5: 383d6b3a84db41f20ddf8632bf5caa82
+      size: 331771
+    - path: test.csv
+      hash: md5
+      md5: ac4a4f354095b5460a14885092b38a87
+      size: 24647
+    - path: validate.py
+      hash: md5
+      md5: 2c2df3877a4cca520b97302380f91b4d
+      size: 576
+    outs:
+    - path: confusion_matrix.png
+      hash: md5
+      md5: e6fba50d16f2d75929d9e3f580278d60
+      size: 9902
+    - path: metrics.json
+      hash: md5
+      md5: 9005ce2ac49be508f165938fafe737f4
+      size: 32
